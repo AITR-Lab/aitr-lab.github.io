@@ -1,14 +1,6 @@
 +++
 title = "People"
-description = "AITR's people."
+layout = "people"
+url = "/people/"
+description = "Students, alumni and collaborators of the AITR Lab."
 +++
-
-{{< listPeople >}}
-
-## Alumni
-
-### Past Members
-
-* Purushoth Velayuthan
-* Dilith Jayakody
-* Anjana Wijesinghe

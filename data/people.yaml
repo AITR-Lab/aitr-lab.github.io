@@ -1,51 +1,150 @@
-# yaml-language-server: $schema=./people.schema.json
-people:
-  collaborators:
-    - id: dr_thanuja
-      name: Dr. Thanuja Ambegoda - UoM
-      homepage: https://thanuj.lk/
-    - id: prof_indika
-      name: Prof. Indika Perera - UoM
-      homepage: 
-    - id: prof_dulani
-      name: Prof. Dulani Meedeniya - UoM
-      homepage: 
-    - id: dr_buddhika
-      name: Dr. Buddhika Karunarathne - UoM
-      homepage: 
-    - id: dr_sapumal
-      name: Dr. Sapumal Ahangama - UoM
-      homepage: 
-    - id: dr_sandareka
-      name: Dr. Sandareka Wickramanayake - UoM
-      homepage: 
-    - id: dr_uthayasanker
-      name: Dr. Uthayasanker Thayasivam - UoM
-      homepage: 
-    - id: dr_ruchira
-      name: Dr. Ruchira Wijesena - UoM
-      homepage: 
-    - id: empty
-      name: Dr. Suniti Karunatillake - Louisiana State University
-      homepage: 
-    - id: dr_shehan
-      name: Dr. Shehan Perera - University of Connecticut
-      homepage: 
-    - id: dr_dushan
-      name: Dr. Dushan Wadduwage - Old Dominion University
-      homepage: 
-    - id: dr_sarveswaran
-      name: Dr. Sarveswaran K. - University of Jaffna
-      homepage: 
+# People shown on the People page. Edit this file to add, move or remove someone.
+# Current students are listed without project topics on purpose.
+# Links to personal pages are in data/links.yaml.
 
-  current_members:
-    - id: empty
-      name: Meenadchisundaram Saranyan
-    - id: empty
-      name: Isuru Senevirathne
-    - id: indrajith_ekanayake
-      name: Indrajith Ekanayake
-      homepage: https://indrajith.net
-    - id: dasith_edirisinghe
-      name: Dasith Edirisinghe
-      homepage: https://dasithedirisinghe.github.io/
+postgraduates:
+  - {name: "Alfredo Jaramillo-Velez", programme: "PhD, Massey University, jointly supervised"}
+  - {name: "Dulari Dayarathna", programme: "PhD"}
+  - {name: "Charaka Gunatillake", programme: "MPhil"}
+  - {name: "Madara Wimalarathna", programme: "MSc by Research"}
+  - {name: "Danusha Hewagama", programme: "Masters"}
+  - {name: "Jathavan Mahendrarajah", programme: "Masters"}
+  - {name: "Sajith Eranda", programme: "Masters"}
+  - {name: "Supun Dasanayake", programme: "Masters"}
+  - {name: "Thakshayan Thanabalasingam", programme: "Masters"}
+
+final_year:
+  - {name: "Bhanuka Botheju"}
+  - {name: "Chamindu Kavya"}
+  - {name: "Chamod Perera"}
+  - {name: "Chamoda Pramudika"}
+  - {name: "Chandupa Ambepitiya"}
+  - {name: "Dinushka Aththanayake"}
+  - {name: "Dulakshi Abeynayake"}
+  - {name: "Dulmini Dasunika"}
+  - {name: "Geesan Munasinghe"}
+  - {name: "Hasitha Lakshan"}
+  - {name: "Kasun Chamara"}
+  - {name: "Kaveesha Kapitiarachchi"}
+  - {name: "Kaveesha Ranathunga"}
+  - {name: "Methmi Rathnayaka"}
+  - {name: "Pasindu Manujaya"}
+  - {name: "Sachintha Lakruwan"}
+  - {name: "Sahan Gunasekara"}
+  - {name: "Shanthisha Shyamana"}
+  - {name: "Tanisha Shalika"}
+  - {name: "Tiran Vitharana"}
+  - {name: "Tumasha Deshan"}
+  - {name: "Vimuktha Heshan"}
+  - {name: "Yashodha Wickramasinghe"}
+  - {name: "Yugeesha Gomes"}
+
+postgraduate_alumni:
+  - {name: "Daminda Herath", programme: "Masters", year: 2026, topic: "Learning strategies and student procrastination"}
+  - {name: "Isuru Senevirathne", programme: "MSc by Research", year: 2026, topic: "Smart agriculture"}
+  - {name: "Kovishwakarunya Kalaichelvan", programme: "Masters", year: 2026, topic: "Emotion intensity in children"}
+  - {name: "Pasan Chamiekara", programme: "Masters", year: 2026, topic: "Honeypots with reinforcement learning"}
+  - {name: "Pavithra Madhubhashini", programme: "Masters", year: 2026, topic: "Software architecture recovery"}
+  - {name: "Ramesh Rathnayake", programme: "Masters", year: 2026, topic: "Language model hallucinations"}
+  - {name: "Ranga Kumara", programme: "Masters", year: 2026, topic: "Explainable models for mobile health"}
+  - {name: "S. Brandesh", programme: "Masters", year: 2026, topic: "Driver drowsiness and emotion detection"}
+  - {name: "Sahan Hasaranga", programme: "Masters", year: 2026, topic: "Fisheries catch prediction"}
+  - {name: "Tharindu Malawaraarachchi", programme: "Masters", year: 2026, topic: "Preference alignment of language models"}
+  - {name: "Arun Thomas", programme: "MBA", year: 2025}
+  - {name: "D.A.D. Weerakoon", programme: "Masters", year: 2025, topic: "Crop harvest forecasting"}
+  - {name: "J.A.D.L. Wickramasinghe", programme: "Masters", year: 2025, topic: "Language models for employee mental health"}
+  - {name: "L.L.M. Wickremesinghe", programme: "Masters", year: 2025, topic: "Explainable breast cancer detection"}
+  - {name: "M.K.T. Sampath", programme: "Masters", year: 2025, topic: "Foreign exchange prediction"}
+  - {name: "S. Shanmugasundaram (Sasiraj)", programme: "MBA", year: 2024, topic: "Big data analytics in business"}
+  - {name: "A.A. Nimesha Hansani Amarasinghe", programme: "Masters", year: 2023, topic: "Few shot learning for lung cancer"}
+  - {name: "Buddhi Karunarathna", programme: "MBA", year: 2023}
+  - {name: "G. Rajalingam", programme: "MSc by Research", year: 2023, topic: "Self supervised learning for video"}
+  - {name: "Amal Akalanka Weerasooriya", programme: "Masters", year: 2022, topic: "Sinhala fingerspelling recognition"}
+  - {name: "Tharindu Gunarathna", programme: "Masters", year: 2022, topic: "EEG analysis"}
+  - {name: "Vanodya Perera", programme: "Masters", year: 2022, topic: "Satellite antennas"}
+  - {name: "Anjana Wijesinghe", programme: "MSc by Research", topic: "Vehicle tracking from radio signals"}
+
+# One entry for each final year project, by intake year.
+undergraduate_alumni:
+  - intake: 2021
+    projects:
+      - {topic: "Deepfake detection", names: ["Verosha Kriyanjala", "Hashini Ranaweera", "Harith Nanayakkara", "Vinu De Zoysa"]}
+      - {topic: "Document understanding for Sinhala, Tamil and English", names: ["Navaratnam Harikishna", "Balachandran Navaneethan", "Janarthanan Harismenan"]}
+      - {topic: "Fake video detection", names: ["Damitha Udesh", "Indeera Udayanga", "Chamath Ranasinghe"]}
+      - {topic: "Graph networks for disease modelling", names: ["Lasana Subasinghe", "Wimukthi Bandara", "Tharindu Wijekoon", "Charana Manawathilake"]}
+      - {topic: "Medical image classification", names: ["Vidusha De Silva", "Nadeera Senaratne", "Adeesha Kuruppu"]}
+      - {topic: "Real time video super resolution", names: ["Dulanga Bandara", "Prabodha Jayasinghe", "Kavindu Thilakarathna"]}
+      - {topic: "Vision transformers for object detection", names: ["Thathsarana Fonseka", "Tithira Perera", "Kumudh Ranasinghe", "Hansana Prabashwara"]}
+      - {names: ["Pinsara Mallawarachchi", "Nandu Hasaranga", "Helith Gothatuwa", "Manada Herath"]}
+  - intake: 2020
+    projects:
+      - {topic: "Chest X-ray analysis", names: ["Sanuth Menuka", "Dasith Niwanthaka", "Ravindu Rathnawardana"]}
+      - {topic: "Document AI for Sinhala", names: ["Ravindu Marasinghe", "Praguna Chandrasekara", "Shanaka Warshamana"]}
+      - {topic: "Fast search of spectra", names: ["Anshan Kavinda", "Janith Kumarasinghe", "Tharanga Darshani"]}
+      - {topic: "Paddy yield from satellite images", names: ["Tharindu Wimalasena", "Chamodya Yapa", "Nadun Thennakoon"]}
+      - {topic: "Privacy preserving virtual assistant", names: ["Nadun Kumarasinghe", "Ludeesha Nanayakkara", "Malith Shehan"]}
+      - {topic: "Sinhala sign language translation", names: ["Sajith Eranda", "Chamod Liyanaarachchi", "Nilupul Sandarusiru"]}
+      - {topic: "Video super resolution", names: ["Asher Niles", "Joel Sathiyendra", "Thenujan Nagaratnam"]}
+  - intake: 2019
+    projects:
+      - {topic: "Air signature recognition", names: ["Abinesh Thaventhirarajah", "Jathavan Mahendrarajah", "Gunaratne Vinojith"]}
+      - {topic: "Depth of planetary landforms from single images", names: ["Poorna Cooray", "Supun Dasanayake", "Nethmi Jayakody"]}
+      - {topic: "Human pose estimation", names: ["Ruvindi Dilsara", "Balara Sawanmee"]}
+      - {topic: "Lung cancer image analysis", names: ["Ravindu Madawalagama", "Wenuka Somarathne"]}
+      - {topic: "Sinhala handwriting and form understanding", names: ["Gihantha Gunathilaka", "Danusha Hewagama", "Supul Pushpakumara"]}
+      - {topic: "Sinhala sign language recognition", names: ["Udith Kaushalya", "Dinusha Samarakoon", "Harshana Wijesinghe"]}
+  - intake: 2018
+    projects:
+      - {topic: "Air signature recognition", names: ["Sarveswarasarma Pathmanathasarma", "Victor Jeyakumar Vasanth Godfrey", "Sathulakjan Thayaparan"]}
+      - {topic: "Chest X-ray report generation", award: "CINTEC Award, best Computer Science and Engineering project of 2021/2022", names: ["Wimukthi Nimalsiri", "Mahela Hennayake", "Kasun Rathnayake"]}
+      - {topic: "Finding serpentine zones in satellite images", award: "NBQSA National ICT Award 2023", names: ["Dilith Jayakody"]}
+      - {topic: "Inverted channels on Mars", names: ["Charuka Rathnayaka", "Kavinda Geeth", "Gowantha Silva"]}
+      - {topic: "Localisation from motion sensors", names: ["Haris Mohomed", "Sandalu Karunasena", "Musab Mahmoodh"]}
+      - {topic: "Navigation from motion sensors", names: ["Thayaparan Thananchseyan", "Shanmugakumar Shanmugabavan", "Saranya Raveendran"]}
+      - {topic: "New views of objects from a few photographs", names: ["Paul Janson", "Piraveen Sivakumar"]}
+      - {topic: "Prostate MRI analysis", names: ["Sivashangari Sivakumaran", "Thakshayan Thanabalasingam", "Yathurshan Kalanantharasan"]}
+      - {topic: "Sinhala sign language recognition", names: ["Kaveesh Madumal", "Pasan Madhushan", "Dineth Wijesooriya"]}
+  - intake: 2017
+    projects:
+      - {topic: "Brain tumour classification and segmentation", names: ["Sasmitha Dasanayaka", "Vimuth Shantha", "Sanju Anupa Silva"]}
+      - {topic: "Chest X-ray captions", names: ["Sachini Abeygunawardhana", "Hemaka Raveen Hansika", "Vidura Prasangana Wijerathna"]}
+      - {topic: "Interpretable skin image analysis", names: ["Fathima Afra Hussaindeen", "Shehana Iqbal"]}
+      - {topic: "Medical visual question answering", names: ["Kasun Tharaka", "Thanuja Maheepala", "Kaveesha Silva"]}
+
+collaborators:
+  - {name: "Prof. Dulani Meedeniya", affiliation: "University of Moratuwa"}
+  - {name: "Prof. Indika Perera", affiliation: "University of Moratuwa"}
+  - {name: "Dr Sandareka Wickramanayake", affiliation: "University of Moratuwa"}
+  - {name: "Dr Suniti Karunatillake", affiliation: "Louisiana State University"}
+  - {name: "Dr Shehan Perera", affiliation: "University of Connecticut"}
+  - {name: "Dr Buddhika Karunarathne", affiliation: "University of Moratuwa"}
+  - {name: "Dr Ruchira Wijesena", affiliation: "University of Moratuwa"}
+  - {name: "Dr Dushan Wadduwage", affiliation: "Old Dominion University"}
+  - {name: "Dr Sapumal Ahangama", affiliation: "University of Moratuwa"}
+  - {name: "Prof. Uthayasanker Thayasivam", affiliation: "University of Moratuwa"}
+  - {name: "Dr Sarveswaran K.", affiliation: "University of Jaffna"}
+  - {name: "Raj Prasanna", affiliation: "Massey University"}
+  - {name: "Emmy Hughes", affiliation: "University of Colorado Boulder"}
+  - {name: "Roodra Manogaran", affiliation: "Louisiana State University"}
+  - {name: "Imesh Ekanayake", affiliation: "RMIT University"}
+  - {name: "Pasindu Meddage", affiliation: "University of New South Wales, Canberra"}
+  - {name: "Dr Kutila Gunasekera", affiliation: "University of Moratuwa"}
+  - {name: "Ranga Rodrigo", affiliation: "University of Moratuwa"}
+  - {name: "Thillaiampalam Sivakumar", affiliation: "University of Moratuwa"}
+  - {name: "Vishaka Nanayakkara", affiliation: "University of Moratuwa"}
+  - {name: "Nisansa de Silva", affiliation: "University of Moratuwa"}
+  - {name: "Dr Charith Chitraranjan", affiliation: "University of Moratuwa"}
+  - {name: "Matthew Cook", affiliation: "ETH Zurich"}
+  - {name: "Richard Hahnloser", affiliation: "ETH Zurich"}
+  - {name: "Julien Martel", affiliation: "ETH Zurich"}
+  - {name: "M. Minoli"}
+  - {name: "Sathursan Kanagarajah", affiliation: "University of Moratuwa"}
+  - {name: "Savindu Rajapaksha", affiliation: "University of Moratuwa"}
+  - {name: "Lakshani Dehiwala Liyanage"}
+  - {name: "Meenambika Chandirakumar", affiliation: "University of Moratuwa"}
+
+lab_members:
+  - {name: "Purushoth Velayuthan"}
+  - {name: "Indrajith Ekanayake"}
+  - {name: "Dasith Edirisinghe"}
+  - {name: "Meenadchisundaram Saranyan"}

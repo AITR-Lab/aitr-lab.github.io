@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $names := dict "documents" "Documents and language" "medical" "Medical imaging" "earth" "Earth and planets" "sensing" "Sensing and robotics" "methods" "Efficient learning" "education" "Education and business" }}
+<section class="band deep head"><div class="in"><h1>{{ .Title }}</h1>
+<p>{{ len site.Data.papers }} papers and other outputs. Each title opens the paper.</p></div></section>
+<section class="band"><div class="in">
+<div class="filter" role="group" aria-label="Filter by theme" hidden><button type="button" data-t="" aria-pressed="true">All</button>
+{{- range slice "documents" "medical" "earth" "sensing" "methods" "education" }}<button type="button" data-t="{{ . }}" aria-pressed="false">{{ index $names . }}</button>{{ end }}</div>
+{{- $years := slice }}{{ range site.Data.papers }}{{ $years = $years | append .year }}{{ end }}
+{{- range sort (uniq $years) "value" "desc" }}
+<div class="year"><h2>{{ . }}</h2><ul class="pubs">
+{{- range where site.Data.papers "year" . }}
+<li data-t="{{ .theme }}{{ with .also }} {{ . }}{{ end }}">{{ with .image }}{{ partial "figure.html" (dict "src" . "alt" "" "lazy" true) }}{{ end }}<div>{{ partial "paper.html" . }}<small>{{ .authors }}</small><small class="v">{{ .venue }}{{ if .illustration }}. Picture: illustration{{ end }}</small></div></li>
+{{- end }}
+</ul></div>
+{{- end }}
+</div></section>
+{{- $js := resources.Get "js/publications.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

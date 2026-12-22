@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="band deep head"><div class="in"><h1>{{ .Title }}</h1>
+<p>Machine learning that stays useful when data, labels or computing power are limited.</p>
+<nav class="jump" aria-label="Themes">{{ range site.Data.themes }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}</nav></div></section>
+{{- range $i, $t := site.Data.themes }}
+<section class="band{{ if modBool $i 2 }}{{ else }} soft{{ end }}" id="{{ .id }}"><div class="in">
+<div class="theme">
+<figure>{{ partial "figure.html" (dict "src" .image "alt" .alt "lazy" (gt $i 0)) }}<figcaption>{{ .caption }}</figcaption></figure>
+<div><h2>{{ .title }}</h2><p class="lead">{{ .problem }}</p>
+<h3>Questions we ask</h3><ul class="qs">{{ range .questions }}<li>{{ . }}</li>{{ end }}</ul></div>
+</div>
+<h3 class="fh">{{ .flow }}</h3>
+{{ partial "flow.html" . }}
+{{- $papers := slice }}{{ range site.Data.papers }}{{ if or (eq .theme $t.id) (eq (.also | default "") $t.id) }}{{ $papers = $papers | append . }}{{ end }}{{ end }}
+{{- $key := first 4 (sort (where $papers "key" "ge" 1) "key") }}
+<h3 class="fh">Key papers</h3>
+<ul class="list cols">
+{{- range $key }}
+<li>{{ partial "paper.html" . }}<small>{{ .venue }}{{ if not (in .venue (string .year)) }}, {{ .year }}{{ end }}</small></li>
+{{- end }}
+</ul>
+{{- if gt (len $papers) (len $key) }}<p class="more"><a href="{{ "publications/" | relURL }}?theme={{ .id }}">All {{ len $papers }} papers in this theme</a></p>{{ end }}
+</div></section>
+{{- end }}
+{{ end }}

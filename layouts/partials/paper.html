@@ -1,0 +1,2 @@
+{{- $href := "" }}{{ with .pdf }}{{ $href = . | relURL }}{{ end }}{{ with .link }}{{ $href = . }}{{ end -}}
+{{ with $href }}<a class="pt" href="{{ . }}">{{ $.title }}</a>{{ else }}<span class="pt">{{ .title }}</span>{{ end -}}

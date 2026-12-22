@@ -1,0 +1,104 @@
+# Research themes, in the order they are shown.
+# "steps" are the four panels of the diagram. A step uses either a figure from
+# assets/figures or a drawing from layouts/partials/panels.
+- id: documents
+  title: Documents and language
+  short: Sinhala and Tamil documents, handwriting and sign language
+  image: documents.webp
+  alt: A Sinhala form with each handwritten answer linked to its question
+  caption: Handwritten answers in a Sinhala form, each linked to its question. From the SinFUND dataset (CC BY 4.0), cropped and recoloured.
+  problem: Offices still hold large numbers of handwritten forms, and few tools can read Sinhala or Tamil well. Sinhala Sign Language faces the same shortage of data.
+  flow: How a handwritten form becomes data
+  steps:
+    - {figure: documents.webp, title: Filled form, text: "A scan the system has not seen before"}
+    - {panel: doc-link, title: Link, text: "Match each answer to its question"}
+    - {figure: letters.webp, title: Read, text: "Recognise the Sinhala handwriting"}
+    - {panel: doc-table, title: Record, text: "Clean data an office can use"}
+  questions:
+    - Can a system understand a filled form it has never seen, without a template?
+    - What datasets and benchmarks do Sinhala and Tamil need to catch up with larger languages?
+    - How far can sign language recognition go with only a few examples of each sign?
+- id: medical
+  title: Medical imaging
+  short: Diagnostic tools that can explain their findings
+  image: medical.webp
+  alt: A brain scan, with the region that led to the model's answer in blue
+  caption: A brain scan, and the region that led the model to its answer. From our 2022 paper, recoloured.
+  problem: Clinicians need to see why a model reached its conclusion, and labelled medical images are scarce.
+  flow: How a model shows its evidence
+  steps:
+    - {panel: med-scan, title: Scan, text: "An image such as an MRI slice"}
+    - {panel: med-net, title: Model, text: "A network trained on few labelled images"}
+    - {panel: med-evidence, title: Evidence, text: "The region behind the answer is marked"}
+    - {panel: med-review, title: Review, text: "A clinician judges the answer and the evidence"}
+  questions:
+    - How can a model show the evidence behind a diagnosis in terms a clinician recognises?
+    - Can draft radiology reports be generated reliably from chest X‑rays?
+    - How well can rare conditions be recognised from small sets of labelled images?
+- id: earth
+  title: Earth and planets
+  short: Mars, coastlines, vegetation and storms
+  image: cliff.webp
+  alt: A coastal cliff in grey, with the detected changes in blue
+  caption: Changes detected on a coastal cliff between two dates. From our MERCon 2026 paper, recoloured.
+  problem: Satellite, drone and phone images record how landscapes change, but reading them by hand is slow, and the images are often too large for modest computers.
+  flow: How an ancient river channel is traced on Mars
+  steps:
+    - {panel: earth-large, title: Large image, text: "Far too big to process in one piece"}
+    - {panel: earth-patches, title: Several scales, text: "Small patches keep detail and large ones keep context"}
+    - {panel: earth-merge, title: Combine, text: "Merge the answers and clean up the curved lines"}
+    - {figure: earth.webp, side: right, title: Traced channel, text: "A map that scientists can measure"}
+  questions:
+    - Can the height of Martian terrain be recovered quickly from a single satellite image?
+    - Can repeat photographs from a phone reveal change in coastal cliffs?
+    - Do storm forecasts improve when learning is combined with the physics of the atmosphere?
+- id: sensing
+  title: Sensing and robotics
+  short: Low cost sensing for farms, vehicles and machines
+  image: sensing.webp
+  alt: Soil test solutions, darker where there is more phosphorus
+  caption: Test solutions for a low cost soil analyser. A deeper colour means more phosphorus. From our 2022 paper, recoloured.
+  problem: Useful sensing is often too expensive for the places that need it most.
+  flow: How a colour becomes a soil nutrient level
+  steps:
+    - {panel: soil-tubes, title: Soil test, text: "The solution changes colour with the nutrient"}
+    - {panel: soil-sensor, title: Sensor, text: "A low cost sensor measures the colour"}
+    - {panel: soil-gp, title: Model, text: "Gaussian process regression fits a curve and its uncertainty"}
+    - {panel: soil-level, title: Level, text: "A reading a farmer can act on"}
+  questions:
+    - What can a low cost sensor network tell a farmer about soil and crops?
+    - Can ordinary wireless signals reveal what kind of vehicle is passing?
+- id: methods
+  title: Efficient learning
+  short: Models that adapt from a few examples
+  image: methods.webp
+  alt: Objects rebuilt in three dimensions from a few photographs
+  caption: Objects rebuilt from two, three and six photographs. From FewShotNeRF, recoloured.
+  problem: Most modern methods assume plenty of data and computing power. Many of the problems on this page offer neither, so we also study the learning methods themselves.
+  flow: How a few photographs become a three dimensional scene
+  steps:
+    - {panel: nerf-photos, title: A few photographs, text: "The same object from a handful of angles"}
+    - {panel: nerf-prior, title: Shared knowledge, text: "What the model learned from similar objects"}
+    - {panel: nerf-adapt, title: Quick adaptation, text: "A short round of training on this object"}
+    - {panel: nerf-views, title: New views, text: "The object from angles nobody photographed"}
+  questions:
+    - Can a model rebuild a scene from a few photographs, using what it learned from similar objects?
+    - How can a model keep learning new categories without forgetting the old ones?
+    - Can a single labelled image be enough to adapt a model to a new task?
+- id: finance
+  title: Banking and finance
+  short: Forecasting and document processing
+  image: finance.webp
+  alt: Illustration of a price series with a forecast range in blue
+  caption: "Illustration, not a result: a forecast is only useful with an honest range of uncertainty."
+  problem: Financial decisions depend on noisy signals and large volumes of documents, and the reasoning behind them has to be open to scrutiny.
+  flow: How an invoice is read with checks along the way
+  steps:
+    - {panel: fin-docs, title: Documents, text: "Invoices in many layouts"}
+    - {panel: fin-extract, title: Extract, text: "Find the names, dates and amounts"}
+    - {panel: fin-check, title: Check, text: "Catch errors before they spread"}
+    - {panel: fin-record, title: Trusted record, text: "Every value can be traced to its source"}
+  questions:
+    - Can forecasts improve when market data is read together with social media?
+    - How can figures be extracted from financial documents with errors caught before they spread?
+    - What does a model need to show so that its decision can be explained and audited?
