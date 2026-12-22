@@ -3,7 +3,7 @@
 # Links to personal pages are in data/links.yaml.
 
 postgraduates:
-  - {name: "Alfredo Jaramillo-Velez", programme: "PhD, Massey University, jointly supervised"}
+  - {name: "Kasuni Adikari", programme: "PhD, Massey University, jointly supervised"}
   - {name: "Dulari Dayarathna", programme: "PhD"}
   - {name: "Charaka Gunatillake", programme: "MPhil"}
   - {name: "Madara Wimalarathna", programme: "MSc by Research"}
@@ -124,6 +124,7 @@ collaborators:
   - {name: "Prof. Uthayasanker Thayasivam", affiliation: "University of Moratuwa"}
   - {name: "Dr Sarveswaran K.", affiliation: "University of Jaffna"}
   - {name: "Raj Prasanna", affiliation: "Massey University"}
+  - {name: "Alfredo Jaramillo-Velez", affiliation: "Massey University"}
   - {name: "Emmy Hughes", affiliation: "University of Colorado Boulder"}
   - {name: "Roodra Manogaran", affiliation: "Louisiana State University"}
   - {name: "Imesh Ekanayake", affiliation: "RMIT University"}
