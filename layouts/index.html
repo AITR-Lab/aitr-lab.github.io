@@ -1,0 +1,42 @@
+{{ define "main" }}
+<section class="band deep hero"><div class="in hg">
+<div><h1>{{ site.Title }}</h1>
+<p>We turn machine learning research into tools for documents, medicine, the environment and industry, often where data and computing power are scarce.</p>
+<p class="where">Department of Computer Science and Engineering, University of Moratuwa, Sri Lanka</p></div>
+<figure>{{ partial "figure.html" (dict "src" "earth.webp" "alt" "A Martian surface image, and the same image with an ancient river channel traced in blue") }}
+<figcaption class="cap"><span>Mars, seen by the HiRISE camera</span><span>The ancient river channel our model traced</span></figcaption></figure>
+</div></section>
+
+<section class="band"><div class="in"><h2>Research</h2>
+<div class="cards">
+{{- range site.Data.themes }}
+<a href="{{ "research/" | relURL }}#{{ .id }}">{{ partial "figure.html" (dict "src" .image "alt" .alt "lazy" true) }}<h3>{{ .title }}</h3><p>{{ .short }}{{ if eq .id "finance" }} (illustration){{ end }}</p></a>
+{{- end }}
+</div></div></section>
+
+{{ with index site.Data.themes 0 }}
+<section class="band soft"><div class="in"><h2>{{ .flow }}</h2>
+{{ partial "flow.html" . }}</div></section>
+{{ end }}
+
+<section class="band"><div class="in"><h2>Ongoing work</h2>
+<ul class="dirs">
+{{- range site.Data.ongoing }}
+<li>{{ partial (printf "panels/%s.html" .panel) . }}<h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+{{- end }}
+</ul></div></section>
+
+<section class="band soft"><div class="in two">
+<div><h2>Latest papers</h2><ul class="list">
+{{- range first 4 site.Data.papers }}
+<li>{{ partial "paper.html" . }}<small>{{ .venue }}{{ if not (in .venue (string .year)) }}, {{ .year }}{{ end }}</small></li>
+{{- end }}
+</ul><p class="more"><a href="{{ "publications/" | relURL }}">All {{ len site.Data.papers }} publications</a></p></div>
+<div><h2>Join us</h2>
+<p>We are always looking for motivated postdocs, PhD students and undergraduates who want to work on these problems. Please read some of our publications first, then write to Dr Thanuja Ambegoda.</p>
+<p class="more"><a class="btn" href="{{ site.Params.lead }}">Contact details at thanuj.lk</a></p>
+<h2 class="gap">People</h2>
+<p>Students, alumni and collaborators from Sri Lanka, New Zealand, the United States, Australia and Switzerland.</p>
+<p class="more"><a href="{{ "people/" | relURL }}">Meet the lab</a></p></div>
+</div></section>
+{{ end }}

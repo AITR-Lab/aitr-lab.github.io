@@ -1,0 +1,5 @@
+# Broad directions only. Do not name current projects here.
+- {panel: go-language, title: Language and documents, text: "Helping computers read and understand Sinhala, Tamil and other languages that have little data."}
+- {panel: go-health, title: Health, text: "Models that support clinicians and can explain what they found."}
+- {panel: go-environment, title: Environment and resilience, text: "Understanding how the land is changing and helping communities prepare."}
+- {panel: go-trust, title: Efficient and trustworthy AI, text: "Learning with less data and computing power, in ways that people can check."}

@@ -1,0 +1,33 @@
+{{ define "main" }}{{ $p := site.Data.people }}
+<section class="band deep head"><div class="in"><h1>{{ .Title }}</h1>
+<p>The lab is led by <a href="{{ site.Params.lead }}">Dr Thanuja Ambegoda</a>, Department of Computer Science and Engineering, University of Moratuwa.</p>
+<nav class="jump" aria-label="Groups"><a href="#students">Current students</a><a href="#postgraduate-alumni">Postgraduate alumni</a><a href="#undergraduate-alumni">Undergraduate alumni</a><a href="#collaborators">Collaborators and coauthors</a></nav></div></section>
+
+<section class="band" id="students"><div class="in"><h2>Current students</h2>
+<h3 class="fh">Postgraduate</h3>
+<ul class="names">{{ range $p.postgraduates }}<li>{{ partial "name.html" .name }}<small>{{ .programme }}</small></li>{{ end }}</ul>
+<h3 class="fh">Final year undergraduate</h3>
+<ul class="names">{{ range $p.final_year }}<li>{{ partial "name.html" .name }}</li>{{ end }}</ul>
+<h3 class="fh">Other lab members</h3>
+<ul class="names">{{ range $p.lab_members }}<li>{{ partial "name.html" .name }}</li>{{ end }}</ul>
+</div></section>
+
+<section class="band soft" id="postgraduate-alumni"><div class="in"><h2>Postgraduate alumni</h2>
+<ul class="names wide">{{ range $p.postgraduate_alumni }}<li>{{ partial "name.html" .name }}<small>{{ .programme }}{{ with .year }}, {{ . }}{{ end }}{{ with .topic }}<br>{{ . }}{{ end }}</small></li>{{ end }}</ul>
+</div></section>
+
+<section class="band" id="undergraduate-alumni"><div class="in"><h2>Undergraduate alumni</h2>
+<p>Final year project teams, by the year they entered the university.</p>
+{{- range $p.undergraduate_alumni }}
+<div class="year"><h3>{{ .intake }}</h3><ul class="teams">
+{{- range .projects }}
+<li>{{ with .topic }}<b>{{ . }}</b>{{ end }}<span>{{ range $i, $n := .names }}{{ if $i }}, {{ end }}{{ partial "name.html" $n }}{{ end }}</span>{{ with .award }}<em>{{ . }}</em>{{ end }}</li>
+{{- end }}
+</ul></div>
+{{- end }}
+</div></section>
+
+<section class="band soft" id="collaborators"><div class="in"><h2>Collaborators and coauthors</h2>
+<ul class="names wide">{{ range $p.collaborators }}<li>{{ partial "name.html" .name }}{{ with .affiliation }}<small>{{ . }}</small>{{ end }}</li>{{ end }}</ul>
+</div></section>
+{{ end }}

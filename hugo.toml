@@ -1,39 +1,10 @@
 title = "Artificial Intelligence Translational Research Lab"
 baseURL = "https://aitr-lab.github.io/"
-theme = "researcher"
-enableEmoji = true
-math = false          # enable KaTeX (https://katex.org/) globally
-disableKinds = ["taxonomy", "term"]
+languageCode = "en"
+disableKinds = ["taxonomy", "term", "RSS"]
 
 [params]
-titleAbbr = "AITR"
-author = "AITR"
-description = "AITR is a research lab working on deveoping applying foundational AI and machine learning methods to solve real-world problems across domains such as document analysis, computer vision, and medical imaging. "
-favicon = "favicon.ico"  # path to a .ico to use as favicon
-css = ["css/custom.css"]
+shortTitle = "AITR Lab"
+description = "The AITR Lab at the University of Moratuwa turns machine learning research into tools for documents, medicine, the environment and industry."
 googleAnalytics = "G-TKWX29W9Z2"
-footer = { text = "Welcome to AITR 💙" }
-
-
-[permalinks]
-"/" = "/:filename"
-
-[menu]
-
-[[menu.main]]
-  name = "People"
-  url = "/people"
-  weight = 1
-
-[[menu.main]]
-  name = "News"
-  url = "/news"
-  weight = 3
-
-[[menu.main]]
-  name = "Publications"
-  url = "/publications"
-  weight = 4
-
-[markup.goldmark.renderer]
-unsafe = true  # allow raw HTML in markdown files
+lead = "https://thanuj.lk/"

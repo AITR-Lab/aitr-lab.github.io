@@ -1,144 +1,55 @@
-# University of Moratuwa AITR Lab Homepage
+# AITR Lab website
 
-This homepage is based on [Chicago Human+AI homepage](https://chicagohai.github.io/) and [Hugo Researcher theme](https://github.com/ojroques/hugo-researcher).
+The website of the Artificial Intelligence Translational Research Lab, University of Moratuwa: https://aitr-lab.github.io/
 
-## Developing
+It is built with [Hugo](https://gohugo.io/). Most changes only need an edit to one file in `data/`, which you can make on GitHub. When a change reaches the `main` branch, GitHub Actions builds the site and publishes it. Do not edit the `gh-pages` branch or commit the `public/` folder.
 
-### Clone
+## What to edit
 
-First, clone the repo.
+| To change | Edit |
+| --- | --- |
+| A student, alumnus or collaborator | `data/people.yaml` |
+| The link on someone's name | `data/links.yaml` |
+| A paper | `data/papers.json` |
+| A research theme or its diagram | `data/themes.yaml` |
+| The ongoing work directions | `data/ongoing.yaml` |
+| Wording on the home page | `layouts/index.html` |
+| Colours and spacing | `assets/css/main.css` |
 
-```bash
-git clone https://github.com/AITR-Lab/aitr-lab.github.io
+### People
+
+Add a line to the right group in `data/people.yaml`:
+
+```yaml
+- {name: "Your Name", programme: "MSc by Research"}
 ```
 
-> [!TIP]
-> If you need to edit the homepage **theme**, not just people information or post news, you need to clone with `--recurse-submodules`.
+To link the name, add it to `data/links.yaml`, spelled the same way. Use a personal website, or LinkedIn if there is none:
 
-Currently we are using the `main` branch as the main branch. The old `main` branch is now `legacy` branch.
+```yaml
+"Your Name": "https://example.com/"
+```
 
-> [!WARNING]
-> **Do not** push and pull to `github-pages` branch. It's handled by GitHub Actions automatically.
+Current students are listed without project topics, and `data/ongoing.yaml` holds broad directions only. Please keep it that way.
 
+### Papers
 
-### Edit
+Papers appear in the order they have in `data/papers.json`, newest first. Each entry needs `year`, `theme`, `title`, `authors` and `venue`, and either `pdf` or `link`. Put PDF files in `static/assets/publications/`.
 
-You don't need [Hugo](https://gohugo.io/) installed on your local machine to edit the content. Just edit the markdown files in `content/` and `data/` folders, check [content](#Contents) for more details on this.
+- `theme` is one of `documents`, `medical`, `earth`, `sensing`, `methods`, `education`. `also` adds a second one.
+- `key` places the paper among the key papers of its theme, lowest number first.
+- `image` is a picture in `assets/figures/` (900 by 600 pixels), with `alt` describing it. Set `illustration` to `true` if the picture is not from the paper.
 
-If you want to preview the website locally, you need to install Hugo. See [Environments](#Environments) for more details.
+## Preview on your computer
 
-### Commit and push
-
-Commit your changes and push it to the remote server on GitHub. A push will trigger GitHub Actions to build the website automatically. You don't need to and shouldn't commit the `public/` folder.
-
-You can check the progress on the [Workflows log page](https://github.com/AITR-Lab/aitr-lab.github.io/blob/main/.github/workflows/build.yml). After it's done, GitHub Pages will automatically deploy it. Wait for some time and then refresh the homepage, and it's done. You may need to manually clear the cache.
-
-## Environments
-
-### Install Hugo (Optional)
-
-You don't need to install [Golang toolchain](https://golang.org/) to use Hugo site generator. Check their [installation guide](https://gohugo.io/installation/) for more details.
-
-> [!TIP]
-> If you are on Mac, you can use [Homebrew](https://brew.sh/) to install Hugo.
-> ```bash
-> brew install hugo
-> ```
->
-> If you are on Windows, you can use [Scoop](https://scoop.sh/) to install Hugo.
-> ```powershell
-> scoop install hugo
-> ```
-
-### Run server (Optional)
-
-Run the following command in the base directory of this repo.
+Install Hugo extended, version 0.114.0 or later, then run:
 
 ```bash
 hugo server
 ```
 
-Then you can preview the website on `localhost:1313`. The server will automatically reload when you change the content.
+The site opens at `http://localhost:1313`.
 
-### ~~Build~~
+## Credits
 
-> [!IMPORTANT]
-> You **don't need to and shouldn't** build the website manually. GitHub Actions will build it automatically. This means you shouldn't commit the `public/` folder.
-
-## Contents
-
-### Add your information
-
-The people data is stored in [`data/people.yaml`](https://github.com/AITR-Lab/aitr-lab.github.io/blob/main/data/people.yaml). You can add your information to this YAML file under the right section (phd, postdoc, masters and undergrads etc.).
-
-```yaml
-- id: john_doe # last-name_first-name is preferred. Use underscore to connect.
-  name: John Doe
-  homepage: https://aitr-lab.github.io/ # Optional. Omit the key-value pair if you don't have one.
-```
-
-If you are using VS Code, this file should have an auto type check.
-
-### Add your avatar
-
-The avatars are stored in [`assets/images/people`](https://github.com/AITR-Lab/aitr-lab.github.io/tree/main/assets/images/people). Crop your avatar to 1x1 ratio (the size doesn't matter) and **rename it to your id** you set in the `people.yaml` file. You can use JPG or PNG format. Put your avatar inside the folder.
-
-### Add your publication and demos
-
-Edit [`content/publications.md`](content/publications.md) to add your demos and publications. These are normal Markdown files.
-
-### Add news
-
-News are stored in [`content/news/`](content/news). Add a new Markdown file to this folder to add a news. We recommend to use the format of `YYMMDD-{title}.md` for news files, so the files will be ordered by time without sorting. The content of the file should start with [TOML frontmatter](https://gohugo.io/content-management/front-matter/#front-matter-formats) like this:
-
-```markdown
-+++
-title = "Postdoc Position through DSI Fellowship"
-date = 2022-07-22
-contentAsDesc = true
-+++
-```
-
-Refer to [TOML help](https://toml.io/en/) for more details on TOML format.
-
-The `contentAsDesc` field is used to show the content of the news as the description on the news list page. You can manually add a `description` field to the frontmatter to override this behavior, as in [the symposium post](content/news/230813-symposium-hai/index.md).
-
-If you need LaTeX support on the post, add `math = true` to the frontmatter.
-
-If you need to add images to the post, move the Markdown file to a folder of name `YYMMDD-{title}` and rename the Markdown file to `_index.md`. Images can be stored inside this folder and its subfolders. For example, if you put an image at `./images/1.png`, you can refer to it in the Markdown file as `![image](images/1.png)`.
-
-There are some [Hugo shortcodes](https://gohugo.io/content-management/shortcodes/) you can use on the news post. Check [Shortcodes](#Shortcodes) for more details.
-
-## Shortcodes
-
-### `card`
-
-A colored background to emphasize some content.
-
-```markdown
-{{% card %}}
-This is the content of the card.
-{{% /card %}}
-```
-
-### `grid`
-
-A easy way to create a grid. By default, it will create a grid with 2 column and the second column will fill all remaining space. You can specify the number of columns by `cols` parameter using CSS's `grid-template-columns` syntax. You can also specify `rows` for `grid-template-rows`. `gap` is used to specify the gap between rows and columns. `style` can be used to specify other CSS styles.
-
-```markdown
-{{% grid gap="0 0.5rem" %}}
-**(1,1)**
-
-(1,2)
-
-**(2,1)**
-
-(2,2)
-{{% /grid %}}
-```
-
-> [!TIP]
-> For a 3 column grid, you can use `cols="auto auto 1fr"`.
-
-> [!NOTE]
-> In Hugo, you can `{{% shortcode %}}` and `{{% /shortcode %}}` to wrap Markdown contents and `{{< shortcode >}}` and `{{< /shortcode >}}` to wrap raw HTML contents.
+The typeface is Schibsted Grotesk, under the SIL Open Font License (`static/fonts/OFL.txt`).

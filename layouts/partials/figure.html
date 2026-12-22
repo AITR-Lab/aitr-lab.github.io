@@ -1,0 +1,3 @@
+{{- /* An image from assets/figures. Takes src, alt and optional class and lazy. */ -}}
+{{- $img := resources.Get (printf "figures/%s" .src) -}}
+<img src="{{ $img.RelPermalink }}" alt="{{ .alt }}" width="{{ $img.Width }}" height="{{ $img.Height }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if .lazy }} loading="lazy"{{ end }}>

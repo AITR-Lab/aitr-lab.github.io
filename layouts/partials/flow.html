@@ -1,0 +1,9 @@
+{{- /* The four panel diagram of a theme. */ -}}
+<ol class="flow">
+{{- range .steps }}
+<li><div class="pic">
+{{- if .figure }}{{ partial "figure.html" (dict "src" .figure "alt" "" "lazy" true "class" .side) }}
+{{- else }}{{ partial (printf "panels/%s.html" .panel) . }}{{ end -}}
+</div><h4>{{ .title }}</h4><p>{{ .text }}</p></li>
+{{- end }}
+</ol>
